@@ -8,18 +8,18 @@
 <script>
 (function () {
   var host = String(location.hostname || "").toLowerCase();
-  var official = host === "b33goldhen.github.io"
-    && location.pathname.indexOf("/b33goldhen/") === 0;
+  var official = host === "abouzain1.github.io"
+    && location.pathname.indexOf("/zero/") === 0;
   var githubPages = host === "github.io" || host.slice(-10) === ".github.io";
   if (githubPages && !official) {
     window.__B33_BLOCKED_COPY__ = true;
-    location.replace("https://b33goldhen.github.io/b33goldhen/");
+    location.replace("https://abouzain1.github.io/zero/");
     return;
   }
   if (!official) return;
   window.goatcounter = { path: function (path) { return location.host + path; } };
   var script = document.createElement("script");
-  script.setAttribute("data-goatcounter", "https://b33goldhen.goatcounter.com/count");
+  script.setAttribute("data-goatcounter", "https://abouzain1.goatcounter.com/count");
   script.async = true;
   script.src = "https://gc.zgo.at/count.js";
   document.head.appendChild(script);
