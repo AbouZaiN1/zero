@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" manifest="cache.appcache">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090e">
+<title>AbouZaiN | PS4 Host</title>
+<script>
+(function () {
+  var host = String(location.hostname || "").toLowerCase();
+  var official = host === "b33goldhen.github.io"
+    && location.pathname.indexOf("/b33goldhen/") === 0;
+  var githubPages = host === "github.io" || host.slice(-10) === ".github.io";
+  if (githubPages && !official) {
+    window.__B33_BLOCKED_COPY__ = true;
+    location.replace("https://b33goldhen.github.io/b33goldhen/");
+    return;
+  }
+  if (!official) return;
+  window.goatcounter = { path: function (path) { return location.host + path; } };
+  var script = document.createElement("script");
+  script.setAttribute("data-goatcounter", "https://b33goldhen.goatcounter.com/count");
+  script.async = true;
+  script.src = "https://gc.zgo.at/count.js";
+  document.head.appendChild(script);
+})();
+</script>
+<style>
+:root{
+  color-scheme:dark;
+  --obsidian:#06080d;
+  --obsidian-2:#0c1019;
+  --surface:rgba(12,16,25,.88);
+  --surface-deep:rgba(6,9,15,.94);
+  --gold:#d9b86c;
+  --gold-bright:#f5de9f;
+  --gold-deep:#9e7830;
+  --gold-dim:rgba(217,184,108,.30);
+  --ps-blue:#1b64e8;
+  --ps-blue-bright:#3b82f6;
+  --ivory:#faf8f3;
+  --muted:#c4c9d4;
+  --soft:#8c95a6;
+  --ok:#4be6a1;
+  --warn:#f4c55b;
+  --err:#ff7a85;
+  --wa:#25d366;
+  --sans:"Segoe UI","Tahoma","Arial",sans-serif;
+  --classic-ar:"Traditional Arabic","Arabic Typesetting","Amiri","Noto Naskh Arabic","DecoType Naskh","Times New Roman",Georgia,serif;
+  --mono:"Courier New",Courier,monospace;
+}
+
+*{box-sizing:border-box}
+html,body{
+  min-height:100%;
+  margin:0;
+  background:var(--obsidian);
+  color:var(--ivory);
+  font-family:var(--sans);
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+
+body{
+  position:relative;
+  overflow-x:hidden;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  background:
+    radial-gradient(ellipse 64% 48% at 50% 28%, rgba(27,100,232,.14), transparent 68%),
+    radial-gradient(ellipse 52% 42% at 50% 100%, rgba(217,184,108,.09), transparent 66%),
+    radial-gradient(ellipse 46% 36% at 14% 16%, rgba(217,184,108,.06), transparent 64%),
+    linear-gradient(180deg, #0b0e16 0%, #07090f 55%, #04060a 100%);
+}
+
+/* =========================================================
+   BESPOKE VIP BACKGROUND (1080p-tuned, ultra-light on PS4)
+   ========================================================= */
+.vip-bg{
+  position:fixed;
+  top:0;right:0;bottom:0;left:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+.vip-dial{
+  position:absolute;
+  top:50%;left:50%;
+  width:min(740px, 98vh);
+  height:min(740px, 98vh);
+  -webkit-transform:translate(-50%, -50%);
+  transform:translate(-50%, -50%);
+  opacity:.32;
+}
+.vip-dial-svg{
+  width:100%;height:100%;
+  -webkit-animation:dialTurn 120s linear infinite;
+  animation:dialTurn 120s linear infinite;
+}
+.etch{
+  position:absolute;
+  opacity:.16;
+}
+.etch.e-tri{width:120px;height:120px;left:5%;top:20%;-webkit-transform:rotate(-16deg);transform:rotate(-16deg)}
+.etch.e-sq{width:106px;height:106px;right:5%;top:18%;-webkit-transform:rotate(14deg);transform:rotate(14deg)}
+.etch.e-cir{width:110px;height:110px;left:8%;bottom:13%}
+.etch.e-x{width:98px;height:98px;right:8%;bottom:13%}
+.vip-frame{
+  position:absolute;
+  top:14px;right:14px;bottom:14px;left:14px;
+  border:1px solid rgba(217,184,108,.13);
+  border-radius:10px;
+}
+.vip-vignette{
+  position:absolute;
+  top:0;right:0;bottom:0;left:0;
+  background:radial-gradient(ellipse 80% 78% at 50% 50%, transparent 44%, rgba(2,4,8,.72) 100%);
+}
+@-webkit-keyframes dialTurn{
+  from{-webkit-transform:rotate(0deg)}
+  to{-webkit-transform:rotate(360deg)}
+}
+@keyframes dialTurn{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+
+a{color:inherit;text-decoration:none}
+
+/* =========================================================
+   MAIN STAGE — Engineered to fit 1920x1080 with zero scroll
+   ========================================================= */
+.stage{
+  position:relative;
+  z-index:1;
+  width:min(880px, calc(100% - 40px));
+  margin:0 auto;
+  padding:20px 0 10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+/* Signature Luxury Brand Seal (Sculpted AZ + أبوزين) */
+.brand-hero{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin-bottom:14px;
+}
+.az-crest-wrap{
+  width:154px;
+  height:130px;
+  margin-bottom:6px;
+  -webkit-filter:drop-shadow(0 12px 24px rgba(0,0,0,.68)) drop-shadow(0 0 22px rgba(217,184,108,.22));
+  filter:drop-shadow(0 12px 24px rgba(0,0,0,.68)) drop-shadow(0 0 22px rgba(217,184,108,.22));
+}
+.az-crest-svg{
+  width:100%;
+  height:100%;
+  display:block;
+}
+.brand-wordmark{
+  margin:0;
+  direction:ltr;
+  font-size:clamp(38px, 4.6vw, 58px);
+  font-weight:800;
+  letter-spacing:.12em;
+  line-height:.96;
+  color:var(--ivory);
+  text-shadow:
+    0 3px 0 rgba(0,0,0,.85),
+    0 10px 28px rgba(0,0,0,.65);
+}
+.brand-wordmark span{
+  color:var(--gold-bright);
+}
+.brand-subtitle{
+  margin:6px 0 0;
+  direction:ltr;
+  font-size:clamp(11px, 1.2vw, 13px);
+  font-weight:600;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:#adb8ce;
+}
+
+/* Gold-lined Services Ribbon */
+.service-ribbon{
+  max-width:760px;
+  margin:12px auto 0;
+  padding:8px 22px;
+  border-radius:999px;
+  background:rgba(12,16,25,.82);
+  border:1px solid rgba(217,184,108,.30);
+  color:#f5f1e6;
+  font-size:clamp(12px, 1.2vw, 14px);
+  font-weight:600;
+  line-height:1.55;
+  box-shadow:0 10px 26px rgba(0,0,0,.44), inset 0 1px 0 rgba(255,255,255,.04);
+}
+
+/* 4 Precision Telemetry Cards */
+.status-strip{
+  margin:14px auto 0;
+  display:grid;
+  grid-template-columns:repeat(4, minmax(0, 1fr));
+  gap:10px;
+  width:min(800px, 100%);
+}
+.stat-cell{
+  background:var(--surface);
+  border:1px solid rgba(255,255,255,.09);
+  border-top:2px solid rgba(217,184,108,.58);
+  border-radius:10px;
+  padding:8px 10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  box-shadow:0 8px 22px rgba(0,0,0,.36);
+}
+.stat-lbl{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:11px;
+  color:#adb6c7;
+  font-weight:500;
+}
+.stat-dot{
+  width:6px;height:6px;
+  border-radius:50%;
+  background:var(--gold-bright);
+  box-shadow:0 0 8px rgba(245,222,159,.75);
+}
+.stat-dot.green{background:var(--ok);box-shadow:0 0 8px rgba(75,230,161,.75)}
+.stat-dot.blue{background:var(--ps-blue-bright);box-shadow:0 0 8px rgba(59,130,246,.85)}
+.stat-cell .val{
+  font-size:12px;
+  font-weight:700;
+  color:var(--ivory);
+  line-height:1.25;
+  word-break:break-word;
+}
+.val.ok{color:var(--ok)}
+.val.warn{color:var(--warn)}
+.val.err{color:var(--err)}
+.val.dim{color:#8c95a6}
+
+/* Signature Obsidian & Gold Console Panel */
+.console-panel{
+  position:relative;
+  width:min(600px, 100%);
+  margin:14px auto 0;
+  padding:18px 22px 16px;
+  border-radius:16px;
+  background:linear-gradient(180deg, rgba(16,21,32,.92), rgba(7,10,17,.95));
+  border:1px solid var(--gold-dim);
+  box-shadow:
+    0 24px 60px rgba(0,0,0,.68),
+    inset 0 1px 0 rgba(245,222,159,.24);
+}
+
+/* Primary Launch Button: Royal Sapphire + Champagne Gold Trim */
+#picker{
+  display:none;
+  margin:0 0 14px;
+  padding-bottom:14px;
+  border-bottom:1px solid rgba(217,184,108,.18);
+}
+.ptitle{
+  margin:0 0 10px;
+  color:var(--gold-bright);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.04em;
+}
+.btns{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+}
+.btn{
+  flex:1;
+  max-width:420px;
+  min-height:58px;
+  padding:0 28px;
+  border:1px solid var(--gold-bright);
+  border-radius:12px;
+  background:linear-gradient(180deg, #216ef5 0%, #1049bf 58%, #0a338c 100%);
+  color:#ffffff;
+  font-family:var(--sans);
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:.02em;
+  text-align:center;
+  cursor:pointer;
+  box-shadow:
+    0 12px 30px rgba(20,86,214,.44),
+    inset 0 1px 0 rgba(255,255,255,.36);
+  transition:background .16s ease, box-shadow .16s ease, border-color .16s ease, transform .14s ease;
+}
+.btn:hover:not(:disabled){
+  background:linear-gradient(180deg, #3380ff 0%, #1858d8 58%, #0f41ab 100%);
+  border-color:#fff6dc;
+  box-shadow:
+    0 14px 38px rgba(38,112,245,.58),
+    0 0 22px rgba(245,222,159,.22),
+    inset 0 1px 0 rgba(255,255,255,.48);
+  -webkit-transform:translateY(-1px);
+  transform:translateY(-1px);
+}
+.btn.ghost{
+  background:rgba(16,20,30,.9);
+  border-color:rgba(217,184,108,.45);
+  color:var(--ivory);
+  box-shadow:none;
+}
+.btn.ghost:hover:not(:disabled){
+  border-color:var(--gold-bright);
+  background:rgba(28,34,48,.92);
+}
+.btn:focus-visible,
+.btn:focus{
+  outline:3px solid var(--gold-bright);
+  outline-offset:4px;
+}
+.btn:disabled{
+  opacity:.38;
+  cursor:not-allowed;
+  -webkit-transform:none;
+  transform:none;
+}
+
+/* Firmware Selector Row */
+.firmware-row{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:14px;
+  text-align:right;
+}
+.field-label{
+  display:block;
+  margin-bottom:5px;
+  color:#cbd2df;
+  font-size:11px;
+  font-weight:600;
+}
+.firmware-select-wrap{
+  position:relative;
+  flex:1;
+}
+.firmware-select-wrap:after{
+  content:"▾";
+  position:absolute;
+  left:14px;
+  bottom:10px;
+  color:var(--gold-bright);
+  font-size:14px;
+  pointer-events:none;
+}
+select{
+  appearance:none;
+  -webkit-appearance:none;
+  width:100%;
+  height:42px;
+  padding:0 14px 0 34px;
+  background:var(--surface-deep);
+  border:1px solid rgba(217,184,108,.30);
+  border-radius:10px;
+  color:var(--ivory);
+  font:bold 15px var(--mono);
+  direction:ltr;
+  text-align:center;
+  outline:none;
+}
+select:focus{
+  border-color:var(--gold-bright);
+  box-shadow:0 0 0 2px rgba(217,184,108,.28);
+}
+select option{
+  background:#0f1420;
+  color:var(--ivory);
+}
+.selected-value{
+  min-width:128px;
+  padding:5px 14px;
+  border-radius:10px;
+  background:var(--surface-deep);
+  border:1px solid rgba(217,184,108,.22);
+  text-align:center;
+}
+.selected-value .field-label{margin-bottom:1px;font-size:10px}
+.selected-value .val{
+  font:bold 15px var(--mono);
+  direction:ltr;
+  display:inline-block;
+}
+
+/* PS4 Model Row (14.04) */
+.model-row{
+  display:none;
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid rgba(217,184,108,.16);
+  text-align:center;
+}
+.model-row.visible{display:block}
+.model-choices{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+}
+.model-choice{
+  min-height:40px;
+  border:1px solid rgba(217,184,108,.28);
+  border-radius:10px;
+  background:var(--surface-deep);
+  color:#e4e8f0;
+  font:bold 13px var(--mono);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+.model-choice[aria-pressed="true"]{
+  border:2px solid var(--gold-bright);
+  background:linear-gradient(180deg, rgba(217,184,108,.24), rgba(27,100,232,.22));
+  color:#ffffff;
+  box-shadow:0 0 18px rgba(217,184,108,.25);
+}
+.model-choice:focus-visible,
+.model-choice:focus{
+  outline:2px solid var(--gold-bright);
+  outline-offset:2px;
+}
+.model-note{
+  margin:6px 0 0;
+  color:#b6becd;
+  font-size:11px;
+  line-height:1.45;
+}
+
+/* Pro DMEM Notice Card */
+#pro-dmem-card{
+  margin-top:10px;
+  padding:10px 13px;
+  border:1px solid rgba(244,197,91,.42);
+  border-right:3px solid var(--warn);
+  border-radius:10px;
+  background:rgba(46,35,12,.45);
+  text-align:right;
+}
+#pro-dmem-card[hidden]{display:none!important}
+.pro-dmem-kicker{
+  margin:0 0 3px;
+  color:var(--warn);
+  font-size:11px;
+  font-weight:700;
+}
+.pro-dmem-copy{
+  margin:0;
+  color:#f5efe0;
+  font-size:11px;
+  line-height:1.55;
+}
+
+.selection-note{
+  min-height:16px;
+  margin:10px 0 0;
+  font-size:11px;
+  font-weight:500;
+  text-align:center;
+}
+.selection-note.ok{color:var(--ok)}
+.selection-note.warn{color:var(--warn)}
+.selection-note.dim{color:#8c95a6}
+
+#note{
+  min-height:14px;
+  margin:4px 0 0;
+  text-align:center;
+  color:var(--gold-bright);
+  font-size:11px;
+}
+
+/* =========================================================
+   HARMONIOUS FOOTER: Gold Calligraphy + WhatsApp Pill
+   ========================================================= */
+.footer{
+  position:relative;
+  z-index:1;
+  padding:8px 20px 18px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+  text-align:center;
+}
+.footer-ornament{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  width:min(340px, 72%);
+}
+.footer-ornament:before,
+.footer-ornament:after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:linear-gradient(90deg, transparent, rgba(217,184,108,.62), transparent);
+}
+.footer-diamond{
+  color:var(--gold-bright);
+  font-size:10px;
+  line-height:1;
+}
+.blessing-line{
+  margin:0;
+  font-family:var(--classic-ar);
+  font-size:clamp(26px, 3vw, 34px);
+  font-weight:700;
+  line-height:1.25;
+  color:var(--gold-bright);
+  text-shadow:
+    0 0 22px rgba(217,184,108,.36),
+    0 3px 12px rgba(0,0,0,.9);
+}
+.whatsapp-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:7px 22px;
+  border-radius:999px;
+  background:rgba(37,211,102,.13);
+  border:1px solid rgba(37,211,102,.50);
+  color:#f5fff8;
+  font-size:clamp(13px, 1.3vw, 15px);
+  font-weight:700;
+  box-shadow:0 8px 22px rgba(0,0,0,.42);
+  transition:background .16s ease, border-color .16s ease, transform .14s ease;
+}
+.whatsapp-link:hover{
+  background:rgba(37,211,102,.24);
+  border-color:var(--wa);
+  -webkit-transform:translateY(-1px);
+  transform:translateY(-1px);
+}
+.whatsapp-link:focus-visible,
+.whatsapp-link:focus{
+  outline:2px solid var(--gold-bright);
+  outline-offset:3px;
+}
+.whatsapp-icon{
+  width:20px;height:20px;
+  flex:0 0 20px;
+  fill:var(--wa);
+  -webkit-filter:drop-shadow(0 0 6px rgba(37,211,102,.5));
+  filter:drop-shadow(0 0 6px rgba(37,211,102,.5));
+}
+.copyright-line{
+  margin-top:2px;
+  font-size:10px;
+  color:#7e8798;
+  direction:ltr;
+  letter-spacing:.09em;
+}
+.copyright-line b{color:var(--gold)}
+
+@media(max-width:680px){
+  .status-strip{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .vip-frame{top:8px;right:8px;bottom:8px;left:8px}
+  .etch.e-tri,.etch.e-sq,.etch.e-cir,.etch.e-x{width:72px;height:72px;opacity:.12}
+}
+@media(max-width:520px){
+  .stage{width:calc(100% - 26px);padding:20px 0 12px}
+  .az-crest-wrap{width:132px;height:112px}
+  .service-ribbon{border-radius:14px;padding:8px 14px}
+  .console-panel{padding:16px 14px 14px;border-radius:14px}
+  .firmware-row{flex-direction:column;align-items:stretch}
+  .selected-value{display:flex;align-items:center;justify-content:space-between;padding:7px 14px}
+  .selected-value .field-label{margin-bottom:0}
+  .btn{min-height:54px;font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    -webkit-animation:none!important;
+    animation:none!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Bespoke AbouZaiN VIP Background -->
+<div class="vip-bg" aria-hidden="true">
+  <div class="vip-frame"></div>
+
+  <div class="vip-dial">
+    <svg class="vip-dial-svg" viewBox="0 0 600 600">
+      <circle cx="300" cy="300" r="272" fill="none" stroke="rgba(217,184,108,0.22)" stroke-width="1"/>
+      <circle cx="300" cy="300" r="244" fill="none" stroke="rgba(217,184,108,0.14)" stroke-width="1" stroke-dasharray="4 10"/>
+      <circle cx="300" cy="300" r="196" fill="none" stroke="rgba(59,130,246,0.14)" stroke-width="1"/>
+      <line x1="300" y1="18" x2="300" y2="42" stroke="rgba(245,222,159,0.45)" stroke-width="1.5"/>
+      <line x1="300" y1="558" x2="300" y2="582" stroke="rgba(245,222,159,0.45)" stroke-width="1.5"/>
+      <line x1="18" y1="300" x2="42" y2="300" stroke="rgba(245,222,159,0.45)" stroke-width="1.5"/>
+      <line x1="558" y1="300" x2="582" y2="300" stroke="rgba(245,222,159,0.45)" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <!-- Etched PlayStation wireframe symbols -->
+  <svg class="etch e-tri" viewBox="0 0 120 120">
+    <polygon points="60,16 108,100 12,100" fill="none" stroke="#d9b86c" stroke-width="1.8" stroke-linejoin="round"/>
+  </svg>
+  <svg class="etch e-sq" viewBox="0 0 120 120">
+    <rect x="20" y="20" width="80" height="80" rx="6" fill="none" stroke="#d9b86c" stroke-width="1.8"/>
+  </svg>
+  <svg class="etch e-cir" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="42" fill="none" stroke="#60a5fa" stroke-width="1.8"/>
+  </svg>
+  <svg class="etch e-x" viewBox="0 0 120 120">
+    <line x1="26" y1="26" x2="94" y2="94" stroke="#d9b86c" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="94" y1="26" x2="26" y2="94" stroke="#d9b86c" stroke-width="1.8" stroke-linecap="round"/>
+  </svg>
+
+  <div class="vip-vignette"></div>
+</div>
+
+<main class="stage">
+  <header class="brand-hero">
+    <!-- Brand-Grade Sculpted Crest Seal: AZ + أبوزين -->
+    <div class="az-crest-wrap" role="img" aria-label="ختم أبوزين AZ">
+      <svg class="az-crest-svg" viewBox="0 0 280 236">
+        <defs>
+          <linearGradient id="gRim" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff4ce"/>
+            <stop offset="32%" stop-color="#e7c779"/>
+            <stop offset="68%" stop-color="#c39842"/>
+            <stop offset="100%" stop-color="#fff0c1"/>
+          </linearGradient>
+          <linearGradient id="gLight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff7da"/>
+            <stop offset="55%" stop-color="#e5c372"/>
+            <stop offset="100%" stop-color="#b48b37"/>
+          </linearGradient>
+          <linearGradient id="gDark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#d2aa53"/>
+            <stop offset="100%" stop-color="#7c5b1e"/>
+          </linearGradient>
+          <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#192030"/>
+            <stop offset="50%" stop-color="#0d111b"/>
+            <stop offset="100%" stop-color="#06080d"/>
+          </linearGradient>
+          <linearGradient id="gSapphire" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#7cc0ff"/>
+            <stop offset="55%" stop-color="#2563eb"/>
+            <stop offset="100%" stop-color="#0e3a9a"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Architectural Chamfered Luxury Shield -->
+        <polygon points="140,8 254,48 254,158 140,226 26,158 26,48"
+                 fill="url(#gPlate)" stroke="url(#gRim)" stroke-width="5" stroke-linejoin="round"/>
+        <!-- Inner Recessed Hairline Frame -->
+        <polygon points="140,19 243,55 243,152 140,213 37,152 37,55"
+                 fill="none" stroke="rgba(245,222,159,0.44)" stroke-width="1.2" stroke-linejoin="round"/>
+        <!-- Subtle Outer Corner Precision Ticks -->
+        <line x1="12" y1="103" x2="22" y2="103" stroke="url(#gRim)" stroke-width="2"/>
+        <line x1="258" y1="103" x2="268" y2="103" stroke="url(#gRim)" stroke-width="2"/>
+
+        <!-- Top Crown Diamond Accent -->
+        <polygon points="140,27 148,35 140,43 132,35" fill="url(#gLight)"/>
+        <line x1="88" y1="35" x2="124" y2="35" stroke="rgba(245,222,159,0.55)" stroke-width="1.2"/>
+        <line x1="156" y1="35" x2="192" y2="35" stroke="rgba(245,222,159,0.55)" stroke-width="1.2"/>
+
+        <!-- Sculpted Beveled Letter "A" (Filled Vector Geometry) -->
+        <polygon points="104,54 58,128 77,128 104,80" fill="url(#gLight)"/>
+        <polygon points="104,54 104,80 128,128 147,128" fill="url(#gDark)"/>
+        <!-- Sharp Angular A Crossbar -->
+        <polygon points="84,104 123,104 117,115 78,115" fill="url(#gLight)"/>
+
+        <!-- Sculpted Beveled Letter "Z" (Shared Diagonal Flow) -->
+        <polygon points="129,56 218,56 210,72 136,72" fill="url(#gLight)"/>
+        <polygon points="218,56 202,56 146,128 166,128" fill="url(#gDark)"/>
+        <polygon points="146,113 218,113 218,128 136,128" fill="url(#gLight)"/>
+
+        <!-- Elegant Engraved Divider with Center Diamond -->
+        <line x1="62" y1="145" x2="129" y2="145" stroke="url(#gRim)" stroke-width="1.4" opacity="0.82"/>
+        <polygon points="140,140 146,145 140,150 134,145" fill="url(#gLight)"/>
+        <line x1="151" y1="145" x2="218" y2="145" stroke="url(#gRim)" stroke-width="1.4" opacity="0.82"/>
+
+        <!-- Classic Arabic Brand Name: أبوزين -->
+        <text x="140" y="182"
+              text-anchor="middle"
+              fill="url(#gLight)"
+              font-family="Traditional Arabic, Arabic Typesetting, Amiri, Noto Naskh Arabic, Segoe UI, Arial, sans-serif"
+              font-size="38"
+              font-weight="700"
+              direction="rtl">أبوزين</text>
+
+        <!-- Bottom Royal Sapphire Jewel Accent -->
+        <polygon points="140,192 146,199 140,206 134,199" fill="url(#gSapphire)"/>
+      </svg>
+    </div>
+
+    <h1 class="brand-wordmark">Abou<span>ZaiN</span></h1>
+    <p class="brand-subtitle">PS4 10.01 — 14.05 HOST</p>
+    <p class="service-ribbon">أبوزين لخدمات البلايستيشن 4 و 5 صيانه - ألعاب - تعديل أجهزة - شراء - صيانه دراعات 01279227123</p>
+  </header>
+
+  <section class="status-strip" aria-live="polite">
+    <div class="stat-cell">
+      <span class="stat-lbl"><span class="stat-dot green" aria-hidden="true"></span>الفيرموير المكتشف</span>
+      <span class="val" id="v-fw">جارٍ الفحص…</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-lbl"><span class="stat-dot blue" aria-hidden="true"></span>التوافق</span>
+      <span class="val" id="v-sup">—</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-lbl"><span class="stat-dot" aria-hidden="true"></span>حالة التشغيل</span>
+      <span class="val" id="v-st">جارٍ فحص الفيرموير…</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-lbl"><span class="stat-dot green" aria-hidden="true"></span>الكاش أوفلاين</span>
+      <span class="val" id="v-cache">—</span>
+    </div>
+  </section>
+
+  <section class="console-panel" aria-label="لوحة تشغيل PS4">
+    <div id="picker" aria-live="polite">
+      <div class="ptitle" id="picker-title">جاهز</div>
+      <div class="btns" id="btn-container"></div>
+    </div>
+
+    <div class="firmware-row">
+      <div class="firmware-select-wrap">
+        <label class="field-label" for="fw-select">اختر نسخة الفيرموير</label>
+        <select id="fw-select" name="firmware" aria-describedby="selection-note">
+          <option value="" selected disabled>اختر الفيرموير</option>
+            <option value="6.72">6.72</option>
+           <option value="7.00">7.00</option>
+           <option value="7.02">7.02</option>
+          <option value="7.50">7.50</option>
+          <option value="7.51">7.51</option>
+          <option value="7.55">7.55</option>
+          <option value="8.00">8.00</option>
+          <option value="8.02">8.02</option>
+          <option value="8.50">8.50</option>
+         <option value="8.52">8.52</option>
+         <option value="9.00">9.00</option>
+           <option value="9.50">9.50</option>
+          <option value="9.60">9.60</option>
+          <option value="10.01">10.01</option><option value="11.00">11.00</option>
+          <option value="11.50">11.50</option><option value="11.52">11.52</option>
+          <option value="12.00">12.00</option><option value="12.02">12.02</option>
+          <option value="12.50">12.50</option><option value="12.52">12.52</option>
+          <option value="13.00">13.00</option><option value="13.02">13.02</option>
+          <option value="13.04">13.04</option><option value="13.50">13.50</option>
+          <option value="13.52">13.52</option><option value="14.00">14.00</option>
+          <option value="14.02">14.02</option><option value="14.04">14.04</option>
+          <option value="14.05">14.05</option>
+        </select>
+      </div>
+      <div class="selected-value">
+        <span class="field-label">النسخة المختارة</span>
+        <span class="val" id="v-selected">—</span>
+      </div>
+    </div>
+
+    <div class="model-row" id="model-row">
+      <span class="field-label">موديل جهاز PS4</span>
+      <div class="model-choices" id="model-choices" role="group" aria-label="اختر موديل جهاز PS4">
+        <button class="model-choice" type="button" data-model="fat" aria-pressed="false">Fat</button>
+        <button class="model-choice" type="button" data-model="slim" aria-pressed="false">Slim</button>
+        <button class="model-choice" type="button" data-model="pro" aria-pressed="false">Pro</button>
+      </div>
+      <p class="model-note" id="model-note">اختر Fat أو Slim أو Pro. على جهاز PS4 Pro بإصدار 14.04 يتم استخدام مسار DMEM.</p>
+    </div>
+
+    <div id="pro-dmem-card" hidden>
+      <p class="pro-dmem-kicker">تشغيل PS4 Pro 14.04 · GoldHEN 19.3</p>
+      <p class="pro-dmem-copy">قد يحرر مسار DMEM ما يصل إلى 12 كتلة بحجم 64 KiB قد تكون تابعة لعملية أخرى؛ لذا قد يتوقف الفيديو أو المتصفح وقد تحتاج لإعادة تشغيل الجهاز. شغّل الهوست بعد إعادة تشغيل كاملة بدون فتح ألعاب أو تطبيقات. فحص الخريطة والتنظيف يتمان تلقائياً.</p>
+    </div>
+
+    <p id="selection-note" class="selection-note dim" aria-live="polite">يقوم المشغل بالتحقق من النسخة المثبتة على الجهاز.</p>
+    <div id="note" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-ornament" aria-hidden="true"><span class="footer-diamond">◆</span></div>
+  <p class="blessing-line">صل على حبيبك النبي ❤️</p>
+  <a class="whatsapp-link" href="https://wa.me/201279227123" target="_blank" rel="noopener noreferrer" aria-label="واتساب للتواصل 01279227123">
+    <svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.31-1.96 1.39-.5.08-1.14.11-1.84-.11-.42-.14-.97-.32-1.66-.62-2.92-1.26-4.82-4.2-4.97-4.4-.14-.19-1.19-1.58-1.19-3.01 0-1.43.75-2.14 1.02-2.43.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
+    </svg>
+    <span>واتساب للتواصل : 01279227123</span>
+  </a>
+  <div class="copyright-line">© <span id="year"></span> <b>AbouZaiN</b> · PlayStation Services · 10.01 — 14.05</div>
+</footer>
+
+<script>
+(function () {
+    function $(id) { return document.getElementById(id); }
+    function set(id, txt, cls) {
+        var e = $(id);
+        if (e) {
+            e.textContent = txt;
+            e.className = "val" + (cls ? " " + cls : "");
+        }
+    }
+    function setState(t, c) {
+        var cls = c === "warn" ? "warn" : c === "bad" ? "err" : c === "ok" ? "ok" : "";
+        set("v-st", t, cls);
+    }
+    function setCache(t, ok) {
+        set("v-cache", t, ok ? "ok" : "dim");
+    }
+
+    var params = new URLSearchParams(location.search);
+    var yearNode = $("year"); if (yearNode) yearNode.textContent = new Date().getFullYear();
+    /* Every row js/ps4_offsets.js carries, and which kernel stage drives it:
+         10.01-12.02  lapse      (js/chain_lapse.js, 11.52 aliases 11.50)
+         12.50-12.52  poops      (js/chain_poops.js)
+         13.00-13.52  this page  (js/jb.js)
+         14.00-14.02  afterglow  (js/afterglow.js, shared GoldHEN 19.3)
+         14.04        afunix     (js/chain_afunix.js + js/stages/, shared GoldHEN 19.3)
+       13.00 is not poops here: its row has the full kernel table and is
+       proven through the aio chain this page already runs.
+       12.20-12.49 are absent on purpose -- lapse ends at 12.02 and poops
+       starts at 12.50, so nothing drives them. */
+    var SUPPORTED = {
+        672:1, 700:1, 702:1, 750:1, 751:1, 755:1,
+        800:1, 802:1, 850:1, 852:1,
+        900:1, 950:1, 960:1,
+        1001: 1, 1100: 1, 1150: 1, 1152: 1, 1200: 1, 1202: 1,
+        1250: 1, 1252: 1,
+        1300: 1, 1302: 1, 1304: 1, 1350: 1, 1352: 1, 1400: 1, 1402: 1, 1404: 1, 1405: 1,
+    };
+
+    var key = null, fwnum = null;
+    var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
+    if (m) {
+        var ms = parseInt(m[2], 16).toString(16);
+        if (ms.length < 2) ms = "0" + ms;
+        key = m[1] + "." + ms;
+        fwnum = parseInt(m[1], 10) * 100 + parseInt(ms, 10);
+    }
+
+    var forced = params.get("force") === "1";
+    var supported = forced || (fwnum !== null && SUPPORTED[fwnum] === 1);
+    Select = $("fw-select");
+    var firmwareOptions = [    "6.72","7.00","7.02","7.50","7.51","7.55",
+    "8.00","8.02","8.50","8.52","9.00","9.50","9.60",
+"10.01", "11.00", "11.50", "11.52", "12.00", "12.02", "12.50", "12.52", "13.00", "13.02", "13.04", "13.50", "13.52", "14.00", "14.02", "14.04", "14.05"];
+    var savedFirmware = null;
+    try { savedFirmware = localStorage.getItem("b33-goldhen-firmware"); } catch (e) {}
+    if (key && firmwareOptions.indexOf(key) !== -1) fwSelect.value = key;
+    else if (savedFirmware && firmwareOptions.indexOf(savedFirmware) !== -1) fwSelect.value = savedFirmware;
+
+    var modelRow = $("model-row");
+    var modelChoiceButtons = document.querySelectorAll(".model-choice");
+    var modelValues = ["fat", "slim", "pro"];
+    var selectedModel = "";
+    var proDmemCard = $("pro-dmem-card");
+    function updateProDmemNotice() {
+        if (!proDmemCard) return;
+        proDmemCard.hidden = !(key === "14.04" && supported
+          && fwSelect.value === "14.04" && selectedModel === "pro");
+    }
+    var savedModel = null;
+    try { savedModel = localStorage.getItem("b33-goldhen-console-model"); } catch (e) {}
+    var requestedModel = params.get("model");
+    if (modelValues.indexOf(requestedModel) !== -1) selectedModel = requestedModel;
+    else if (modelValues.indexOf(savedModel) !== -1) selectedModel = savedModel;
+    function renderModelChoices() {
+        for (var mi = 0; mi < modelChoiceButtons.length; mi++) {
+            var choice = modelChoiceButtons[mi];
+            var active = choice.getAttribute("data-model") === selectedModel;
+            choice.setAttribute("aria-pressed", active ? "true" : "false");
+        }
+    }
+    function chooseModel(value) {
+        if (modelValues.indexOf(value) === -1) return;
+        selectedModel = value;
+        renderModelChoices();
+        try { localStorage.setItem("b33-goldhen-console-model", selectedModel); } catch (e) {}
+        updateProDmemNotice();
+        updateFirmwareChoice();
+    }
+    modelRow.className = "model-row";
+    renderModelChoices();
+    for (var mc = 0; mc < modelChoiceButtons.length; mc++) {
+        modelChoiceButtons[mc].addEventListener("click", function () {
+            chooseModel(this.getAttribute("data-model"));
+        }, false);
+    }
+
+    function updateFirmwareChoice() {
+        var selected = fwSelect.value;
+        var modelAvailable = key === "14.04" && supported && selected === "14.04";
+        modelRow.className = modelAvailable ? "model-row visible" : "model-row";
+        updateProDmemNotice();
+        set("v-selected", selected || "—", selected ? "ok" : "dim");
+        var mismatch = !!(key && supported && selected !== key);
+        var modelMissing = key === "14.04" && supported && selected === "14.04" && !selectedModel;
+        var hint = $("selection-note");
+        if (mismatch) {
+            hint.textContent = "النسخة المختارة لا تطابق الفيرموير المكتشف على الجهاز.";
+            hint.className = "selection-note warn";
+        } else if (modelMissing) {
+            hint.textContent = "اختر Fat أو Slim أو Pro لتفعيل التشغيل على فيرموير 14.04.";
+            hint.className = "selection-note warn";
+        } else if (key && selected === key) {
+            hint.textContent = "النسخة المختارة مطابقة للفيرموير المكتشف على الجهاز.";
+            hint.className = "selection-note ok";
+        } else {
+            hint.textContent = "يتحقق المشغل من النسخة المثبتة مرة أخرى قبل التشغيل.";
+            hint.className = "selection-note dim";
+        }
+        var buttons = $("btn-container").querySelectorAll("button");
+        for (var i = 0; i < buttons.length; i++) buttons[i].disabled = mismatch || modelMissing;
+        if (buttons.length && (buttons[0].textContent.indexOf("GoldHEN") === 0
+            || buttons[0].textContent.indexOf("تشغيل GoldHEN") === 0)) {
+            buttons[0].textContent = key === "14.04" && selectedModel === "pro"
+              ? "تشغيل GoldHEN 19.3" : "GoldHEN 19.3";
+        }
+        updateProDmemNotice();
+        if (mismatch) setState("الفيرموير المختار مختلف", "warn");
+        else if (modelMissing) setState("اختر موديل PS4", "warn");
+        else if (supported && $("picker").style.display === "block") setState("جاهز", "ok");
+        try { localStorage.setItem("b33-goldhen-firmware", selected); } catch (e) {}
+    }
+    fwSelect.addEventListener("change", updateFirmwareChoice, false);
+
+    set("v-fw", key || "ليس جهاز PS4", key ? "ok" : "err");
+    set("v-sup", supported ? "مدعوم" : "غير مدعوم", supported ? "ok" : "err");
+    updateFirmwareChoice();
+
+    function go(payload) {
+        if (key === "14.05" && fwSelect.value === "14.05") {
+            /* 14.05: run the hosted GoldHEN exploit directly. */
+            location.href = "./1405/index.html?v=129";
+            return;
+        }
+        payload = "goldhen";
+        setState("جارٍ بدء التشغيل...", "warn");
+        try { localStorage.removeItem("b33-goldhen-launch-status"); } catch (e) {}
+        var options = new URLSearchParams(location.search || location.hash.slice(1));
+        options.delete("launch");
+        if (payload) options.set("payload", payload);
+        var modelForLaunch = key === "14.04" && fwSelect.value === "14.04"
+          ? selectedModel : "";
+        if (modelForLaunch) options.set("model", modelForLaunch);
+        else options.delete("model");
+        var proDmemAuto = key === "14.04"
+          && supported && fwSelect.value === "14.04" && modelForLaunch === "pro";
+        if (proDmemAuto) {
+            options.set("pro_dmem_manual", "1");
+            options.set("pro_dmem_auto", "1");
+        } else {
+            options.delete("pro_dmem_manual");
+            options.delete("pro_dmem_auto");
+        }
+        options.set("log", "1");
+        options.set("launch", "1");
+        var query = options.toString();
+        location.replace("load.html" + (query ? "#" + query : ""));
+    }
+
+    function showPicker(isSupported) {
+        var picker = $("picker");
+        var container = $("btn-container");
+        var ptitle = $("picker-title");
+
+        picker.style.display = "block";
+        updateProDmemNotice();
+        container.innerHTML = "";
+
+        if (!isSupported) {
+            setState("فيرموير غير مدعوم", "err");
+            ptitle.textContent = "غير متحقق (" + (key || "غير معروف") + ")";
+
+            var btn = document.createElement("button");
+            btn.className = "btn ghost";
+            btn.textContent = "تشغيل على أي حال";
+            btn.onclick = function () { go(); };
+            container.appendChild(btn);
+            btn.focus();
+        } else {
+            setState("جاهز", "ok");
+            var proDmemPro = key === "14.04" && selectedModel === "pro";
+            ptitle.textContent = proDmemPro
+              ? "تشغيل GoldHEN · DMEM Pro"
+              : "تشغيل GoldHEN 19.3 (اضغط X)";
+
+            /* ── GoldHEN (default, always focused first) ── */
+            var btnGH = document.createElement("button");
+            btnGH.className = "btn";
+            btnGH.textContent = proDmemPro ? "تشغيل GoldHEN 19.3" : "GoldHEN 19.3";
+            btnGH.setAttribute("tabindex", "1");
+            btnGH.setAttribute("data-payload", "goldhen");
+            btnGH.onclick = function () { go("goldhen"); };
+
+            container.appendChild(btnGH);
+            updateFirmwareChoice();
+
+            /*
+             * Focus GoldHEN immediately. Pressing X on the PS4 controller
+             * fires the focused button immediately.
+             */
+            if (key === "14.04" && supported && !selectedModel && modelChoiceButtons.length)
+                modelChoiceButtons[0].focus();
+            else btnGH.focus();
+
+            var note = $("note");
+            if (note) { note.textContent = ""; }
+
+        }
+    }
+
+    function promptReload() {
+        setState("تحديث جاهز", "warn");
+        var picker = $("picker");
+        var container = $("btn-container");
+        var ptitle = $("picker-title");
+
+        picker.style.display = "block";
+        ptitle.textContent = "تم تحديث الكاش";
+        container.innerHTML = "";
+
+        var btn = document.createElement("button");
+        btn.className = "btn";
+        btn.textContent = "إعادة تحميل الصفحة";
+        btn.onclick = function () { location.reload(); };
+        container.appendChild(btn);
+        btn.focus();
+    }
+
+    var ac = window.applicationCache;
+    var cacheRevision = "129";
+    var cacheWasSaved = false;
+    try { cacheWasSaved = localStorage.getItem("b33-cache-revision") === cacheRevision; } catch (e) {}
+
+    function cacheReady() {
+        cacheWasSaved = true;
+        try { localStorage.setItem("b33-cache-revision", cacheRevision); } catch (e) {}
+        setCache("تم حفظ الكاش · جاهز أوفلاين", true);
+        showPicker(supported);
+    }
+    function cacheChecking() {
+        setCache(cacheWasSaved ? "الكاش محفوظ · جارٍ فحص التحديثات" : "جارٍ حفظ الكاش أوفلاين...", cacheWasSaved);
+        if (!cacheWasSaved) $("picker").style.display = "none";
+    }
+    function cacheError() {
+        if (ac.status === ac.IDLE) return cacheReady();
+        setCache("الكاش غير متاح — اتصل وأعد التحميل", false);
+        showPicker(supported);
+    }
+    function cacheUpdated() {
+        try {
+            ac.swapCache();
+            setCache("تم تحديث الكاش · إعادة تحميل تلقائي", true);
+            setTimeout(function () { location.reload(); }, 50);
+        } catch (e) {
+            setCache("تم تحديث الكاش · أعد تحميل الصفحة", true);
+            promptReload();
+        }
+    }
+    function cacheDownloading() {
+        setCache(cacheWasSaved ? "الكاش محفوظ · جارٍ التحديث" : "جارٍ حفظ الكاش أوفلاين...", cacheWasSaved);
+        if (!cacheWasSaved) $("picker").style.display = "none";
+    }
+
+    if (!ac) {
+        setCache("الكاش أوفلاين غير مدعوم", false);
+        showPicker(supported);
+    } else {
+        ac.addEventListener("checking",    cacheChecking, false);
+        ac.addEventListener("downloading", cacheDownloading, false);
+        ac.addEventListener("progress", function (e) {
+            if (e && e.total) setCache("الكاش أوفلاين " + Math.round(e.loaded / e.total * 100) + "%", false);
+        }, false);
+        ac.addEventListener("cached",      cacheReady,    false);
+        ac.addEventListener("noupdate",    cacheReady,    false);
+        ac.addEventListener("updateready", cacheUpdated,  false);
+        ac.addEventListener("error",       cacheError,    false);
+        ac.addEventListener("obsolete",    cacheError,    false);
+
+        if      (ac.status === ac.UPDATEREADY)  cacheUpdated();
+        else if (ac.status === ac.DOWNLOADING)  cacheDownloading();
+        else if (ac.status === ac.CHECKING)    cacheChecking();
+        else if (!navigator.onLine || ac.status === ac.OBSOLETE) cacheError();
+        else if (ac.status === ac.IDLE) cacheReady();
+        else {
+            cacheChecking();
+            try { ac.update(); } catch (e) { cacheError(); }
+        }
+    }
+})();
+</script>
+</body>
+</html>

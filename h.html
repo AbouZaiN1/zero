@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" manifest="cache.appcache">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090e">
+<title>AbouZaiN | PS4 Host</title>
+<script>
+(function () {
+  var host = String(location.hostname || "").toLowerCase();
+  var official = host === "b33goldhen.github.io"
+    && location.pathname.indexOf("/b33goldhen/") === 0;
+  var githubPages = host === "github.io" || host.slice(-10) === ".github.io";
+  if (githubPages && !official) {
+    window.__B33_BLOCKED_COPY__ = true;
+    location.replace("https://b33goldhen.github.io/b33goldhen/");
+    return;
+  }
+  if (!official) return;
+  window.goatcounter = { path: function (path) { return location.host + path; } };
+  var script = document.createElement("script");
+  script.setAttribute("data-goatcounter", "https://b33goldhen.goatcounter.com/count");
+  script.async = true;
+  script.src = "https://gc.zgo.at/count.js";
+  document.head.appendChild(script);
+})();
+</script>
+<style>
+:root{
+  color-scheme:dark;--obsidian:#06080d;--surface:rgba(12,16,25,.88);--surface-deep:rgba(6,9,15,.94);
+  --gold:#d9b86c;--gold-bright:#f5de9f;--gold-dim:rgba(217,184,108,.30);--ps-blue:#1b64e8;
+  --ivory:#faf8f3;--muted:#c4c9d4;--ok:#4be6a1;--warn:#f4c55b;--err:#ff7a85;--wa:#25d366;
+  --sans:"Segoe UI","Tahoma","Arial",sans-serif;
+  --classic-ar:"Traditional Arabic","Arabic Typesetting","Amiri","Noto Naskh Arabic",Georgia,serif;
+  --mono:"Courier New",Courier,monospace;
+}
+*{box-sizing:border-box}html,body{min-height:100%;margin:0;background:var(--obsidian);color:var(--ivory);font-family:var(--sans)}
+body{
+  background:
+    radial-gradient(ellipse 64% 48% at 50% 28%, rgba(27,100,232,.14), transparent 68%),
+    radial-gradient(ellipse 52% 42% at 50% 100%, rgba(217,184,108,.09), transparent 66%),
+    linear-gradient(180deg, #0b0e16 0%, #07090f 55%, #04060a 100%);
+}
+a{color:inherit;text-decoration:none}
+.topbar{padding:12px clamp(18px,5vw,60px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(217,184,108,.22);background:rgba(6,9,15,.85)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.brand span{color:var(--gold-bright)}
+.top-meta{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.shell{width:min(1040px,calc(100% - 36px));margin:0 auto}
+.hero{padding:36px 0 24px;display:grid;grid-template-columns:1fr minmax(340px,460px);gap:36px;align-items:center}
+.crest{width:128px;height:108px;margin-bottom:8px}
+.crest svg{width:100%;height:100%;display:block}
+h1{margin:0;font-size:clamp(38px,5vw,62px);font-weight:800}
+h1 span{color:var(--gold-bright)}
+.ribbon{margin:12px 0;padding:8px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--gold-dim);font-size:13px;font-weight:600}
+.lede{color:var(--muted);font-size:14px;line-height:1.8}
+.console-card{padding:22px;border-radius:16px;background:linear-gradient(180deg,rgba(16,21,32,.92),rgba(7,10,17,.95));border:1px solid var(--gold-dim)}
+.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.status-cell{padding:10px 12px;border-radius:10px;background:var(--surface-deep);border:1px solid rgba(255,255,255,.08)}
+.lbl{display:block;color:var(--muted);font-size:11px}
+.val{display:block;margin-top:3px;font-family:var(--mono);font-size:12px;font-weight:700}
+.val.ok{color:var(--ok)}.val.warn{color:var(--warn)}.val.err{color:var(--err)}.val.dim{color:#8c95a6}
+.firmware-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+select{width:180px;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--gold-dim);background:var(--surface-deep);color:var(--ivory);font-family:var(--mono)}
+#picker{display:none;margin-top:14px;padding-top:14px;border-top:1px solid rgba(217,184,108,.18)}
+.btns{display:flex;gap:10px}
+.btn{flex:1;min-height:48px;border-radius:11px;border:1px solid var(--gold-bright);background:linear-gradient(180deg,#216ef5 0%,#1049bf 58%,#0a338c 100%);color:#fff;font-weight:800;cursor:pointer}
+.btn.ghost{background:rgba(16,20,30,.9);border-color:var(--gold-dim)}
+.info-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.info-item{padding:16px;border-radius:12px;background:var(--surface);border:1px solid rgba(217,184,108,.2)}
+.channels{padding:24px 0}
+.channel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.channel-card{padding:16px;border-radius:12px;background:var(--surface);border:1px solid rgba(217,184,108,.22);display:flex;flex-direction:column;gap:4px}
+.notice{margin:18px 0;padding:14px 16px;border-radius:12px;background:rgba(244,197,91,.08);border:1px solid rgba(244,197,91,.35);font-size:12px;color:#f5efe0}
+.footer{padding:20px;border-top:1px solid rgba(217,184,108,.22);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.blessing{margin:0;font-family:var(--classic-ar);font-size:30px;font-weight:700;color:var(--gold-bright)}
+.wa-link{padding:7px 20px;border-radius:999px;background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.5);font-weight:700;font-size:14px}
+@media(max-width:850px){.hero,.info-strip,.channel-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./index.html">Abou<span>ZaiN</span> · PS4 Host</a>
+  <div class="top-meta"><i class="live-dot"></i><span>أبوزين لصيانة أجهزة البلايستيشن 4 و 5</span><span>·</span><span>10.01 — 14.04</span></div>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div>
+      <div class="crest" aria-label="ختم أبوزين AZ">
+        <svg viewBox="0 0 280 236">
+          <defs>
+            <linearGradient id="gRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff4ce"/><stop offset="68%" stop-color="#c39842"/><stop offset="100%" stop-color="#fff0c1"/></linearGradient>
+            <linearGradient id="gLight" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff7da"/><stop offset="100%" stop-color="#b48b37"/></linearGradient>
+            <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#192030"/><stop offset="100%" stop-color="#06080d"/></linearGradient>
+          </defs>
+          <polygon points="140,8 254,48 254,158 140,226 26,158 26,48" fill="url(#gPlate)" stroke="url(#gRim)" stroke-width="5"/>
+          <polygon points="104,54 58,128 77,128 104,80 128,128 147,128" fill="url(#gLight)"/>
+          <polygon points="129,56 218,56 146,128 218,128 136,128 202,72 129,72" fill="url(#gLight)"/>
+          <text x="140" y="182" text-anchor="middle" fill="url(#gLight)" font-family="Traditional Arabic,Amiri,sans-serif" font-size="38" font-weight="700">أبوزين</text>
+        </svg>
+      </div>
+      <h1>Abou<span>ZaiN</span></h1>
+      <div class="ribbon">أبوزين لصيانة أجهزة البلايستيشن 4 و 5 · ألعاب - تعديل أجهزة - شراء - صيانة دراعات 01279227123</div>
+      <p class="lede">وصول منظم لمشغل GoldHEN 19.3 على PS4 مع فحص الفيرموير وحالة الكاش الأوفلاين.</p>
+    </div>
+
+    <section class="console-card">
+      <div class="card-head"><h2>Host PS4</h2></div>
+      <div class="status-grid" aria-live="polite">
+        <div class="status-cell"><span class="lbl">الفيرموير المكتشف</span><span class="val" id="v-fw">جارٍ الفحص…</span></div>
+        <div class="status-cell"><span class="lbl">التوافق</span><span class="val" id="v-sup">—</span></div>
+        <div class="status-cell"><span class="lbl">حالة التشغيل</span><span class="val" id="v-st">جارٍ فحص الفيرموير…</span></div>
+        <div class="status-cell"><span class="lbl">الكاش أوفلاين</span><span class="val" id="v-cache">—</span></div>
+      </div>
+      <div class="firmware-row">
+        <div>
+          <label class="lbl" for="fw-select">اختر الفيرموير</label>
+          <select id="fw-select" name="firmware" aria-describedby="selection-note">
+            <option value="" selected disabled>اختر الفيرموير</option>
+            <option value="6.72">6.72</option>
+            <option value="7.00">7.00</option>
+            <option value="7.02">7.02</option>
+            <option value="7.50">7.50</option>
+            <option value="7.51">7.51</option>
+            <option value="7.55">7.55</option>
+            <option value="8.00">8.00</option>
+            <option value="8.02">8.02</option>
+            <option value="8.50">8.50</option>
+            <option value="8.52">8.52</option>
+            <option value="9.00">9.00</option>
+            <option value="9.50">9.50</option>
+            <option value="9.60">9.60</option>
+            <option value="10.01">10.01</option><option value="11.00">11.00</option>
+            <option value="11.50">11.50</option><option value="11.52">11.52</option>
+            <option value="12.00">12.00</option><option value="12.02">12.02</option>
+            <option value="12.50">12.50</option><option value="12.52">12.52</option>
+            <option value="13.00">13.00</option><option value="13.02">13.02</option>
+            <option value="13.04">13.04</option><option value="13.50">13.50</option>
+            <option value="13.52">13.52</option><option value="14.00">14.00</option>
+            <option value="14.02">14.02</option><option value="14.04">14.04</option>
+          </select>
+        </div>
+        <div><span class="lbl">المختار</span><span class="val" id="v-selected">—</span></div>
+      </div>
+      <p id="selection-note" class="selection-note dim" aria-live="polite">يتحقق المشغل من النسخة المثبتة على الجهاز.</p>
+      <div id="picker" aria-live="polite">
+        <div class="ptitle" id="picker-title">جاهز</div>
+        <div class="btns" id="btn-container"></div>
+      </div>
+      <div id="note" aria-live="polite"></div>
+    </section>
+  </section>
+
+  <section class="info-strip">
+    <article class="info-item"><h3>اكتشاف الفيرموير</h3><p>قراءة النسخة مباشرة من متصفح PS4.</p></article>
+    <article class="info-item"><h3>GoldHEN 19.3</h3><p>بايلود موحد للإصدارات المدعومة.</p></article>
+    <article class="info-item"><h3>كاش أوفلاين</h3><p>متابعة حالة التحديث والتخزين المحلي.</p></article>
+  </section>
+
+  <section class="channels">
+    <div class="channel-grid">
+      <a class="channel-card" href="https://www.youtube.com/@midosamir5573" target="_blank" rel="noopener noreferrer"><strong>ابوزين</strong><span>شروحات وتحديثات المجتمع.</span></a>
+      <a class="channel-card" href="https://www.youtube.com/@midosamir5573" target="_blank" rel="noopener noreferrer"><strong>تابع اخوك على اليوتيوب</strong><span>محتوى وأخبار بلايستيشن.</span></a>
+    </div>
+  </section>
+
+  <aside class="notice">اختيار الفيرموير مرجعي ولا يغني عن الفحص التلقائي للـ PS4. واتساب أبوزين: 01279227123.</aside>
+</main>
+<footer class="footer">
+  <p class="blessing">صل على حبيبك النبي ❤️</p>
+  <a class="wa-link" href="https://wa.me/201279227123" target="_blank" rel="noopener noreferrer">واتساب للتواصل: 01279227123</a>
+  <div class="lbl">© <span id="year"></span> AbouZaiN · أبوزين لصيانة أجهزة البلايستيشن 4 و 5</div>
+</footer>
+<script>
+(function () {
+    function $(id) { return document.getElementById(id); }
+    function set(id, txt, cls) {
+        var e = $(id);
+        if (e) {
+            e.textContent = txt;
+            e.className = "val" + (cls ? " " + cls : "");
+        }
+    }
+    function setState(t, c) {
+        var cls = c === "warn" ? "warn" : c === "bad" ? "err" : c === "ok" ? "ok" : "";
+        set("v-st", t, cls);
+    }
+    function setCache(t, ok) {
+        set("v-cache", t, ok ? "ok" : "dim");
+    }
+
+    var params = new URLSearchParams(location.search);
+    var yearNode = $("year"); if (yearNode) yearNode.textContent = new Date().getFullYear();
+    var SUPPORTED = {
+          672:1, 700:1, 702:1, 750:1, 751:1, 755:1,
+    800:1, 802:1, 850:1, 852:1,
+    900:1, 950:1, 960:1,
+
+        1001: 1, 1100: 1, 1150: 1, 1152: 1, 1200: 1, 1202: 1,
+        1250: 1, 1252: 1,
+        1300: 1, 1302: 1, 1304: 1, 1350: 1, 1352: 1, 1400: 1, 1402: 1, 1404: 1,
+    };
+
+    var key = null, fwnum = null;
+    var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
+    if (m) {
+        var ms = parseInt(m[2], 16).toString(16);
+        if (ms.length < 2) ms = "0" + ms;
+        key = m[1] + "." + ms;
+        fwnum = parseInt(m[1], 10) * 100 + parseInt(ms, 10);
+    }
+
+    var forced = params.get("force") === "1";
+    var supported = forced || (fwnum !== null && SUPPORTED[fwnum] === 1);
+    var fwSelect = $("fw-select");
+    var firmwareOptions = [    "6.72","7.00","7.02","7.50","7.51","7.55",
+    "8.00","8.02","8.50","8.52","9.00","9.50","9.60",
+"10.01", "11.00", "11.50", "11.52", "12.00", "12.02", "12.50", "12.52", "13.00", "13.02", "13.04", "13.50", "13.52", "14.00", "14.02", "14.04"];
+    var savedFirmware = null;
+    try { savedFirmware = localStorage.getItem("b33-goldhen-firmware"); } catch (e) {}
+    if (key && firmwareOptions.indexOf(key) !== -1) fwSelect.value = key;
+    else if (savedFirmware && firmwareOptions.indexOf(savedFirmware) !== -1) fwSelect.value = savedFirmware;
+
+    function updateFirmwareChoice() {
+        var selected = fwSelect.value;
+        set("v-selected", selected || "—", selected ? "ok" : "dim");
+        var mismatch = !!(key && supported && selected !== key);
+        var hint = $("selection-note");
+        if (mismatch) {
+            hint.textContent = "النسخة المختارة لا تطابق الفيرموير المكتشف.";
+            hint.className = "selection-note warn";
+        } else if (key && selected === key) {
+            hint.textContent = "النسخة مطابقة للفيرموير المكتشف.";
+            hint.className = "selection-note ok";
+        } else {
+            hint.textContent = "يتحقق المشغل من النسخة المثبتة قبل التشغيل.";
+            hint.className = "selection-note dim";
+        }
+        var buttons = $("btn-container").querySelectorAll("button");
+        for (var i = 0; i < buttons.length; i++) buttons[i].disabled = mismatch;
+        if (mismatch) setState("الفيرموير مختلف", "warn");
+        else if (supported && $("picker").style.display === "block") setState("جاهز", "ok");
+        try { localStorage.setItem("b33-goldhen-firmware", selected); } catch (e) {}
+    }
+    fwSelect.addEventListener("change", updateFirmwareChoice, false);
+
+    set("v-fw", key || "ليس PS4", key ? "ok" : "err");
+    set("v-sup", supported ? "مدعوم" : "غير مدعوم", supported ? "ok" : "err");
+    updateFirmwareChoice();
+
+    function go(payload) {
+        payload = "goldhen";
+        setState("جارٍ بدء التشغيل...", "warn");
+        var options = new URLSearchParams(location.search || location.hash.slice(1));
+        if (payload) options.set("payload", payload);
+        var query = options.toString();
+        location.replace("load.html" + (query ? "#" + query : ""));
+    }
+
+    function showPicker(isSupported) {
+        var picker = $("picker");
+        var container = $("btn-container");
+        var ptitle = $("picker-title");
+        picker.style.display = "block";
+        container.innerHTML = "";
+        if (!isSupported) {
+            setState("فيرموير غير مدعوم", "err");
+            ptitle.textContent = "غير متحقق (" + (key || "غير معروف") + ")";
+            var btn = document.createElement("button");
+            btn.className = "btn ghost";
+            btn.textContent = "تشغيل على أي حال";
+            btn.onclick = function () { go(); };
+            container.appendChild(btn);
+            btn.focus();
+        } else {
+            setState("Ready", "ok");
+            ptitle.textContent = "تشغيل GoldHEN 19.3 (اضغط X)";
+            var btnGH = document.createElement("button");
+            btnGH.className = "btn";
+            btnGH.textContent = "GoldHEN 19.3";
+            btnGH.setAttribute("tabindex", "1");
+            btnGH.setAttribute("data-payload", "goldhen");
+            btnGH.onclick = function () { go("goldhen"); };
+            container.appendChild(btnGH);
+            updateFirmwareChoice();
+            btnGH.focus();
+            var note = $("note");
+            if (note) { note.textContent = ""; }
+        }
+    }
+
+    function promptReload() {
+        setState("تحديث جاهز", "warn");
+        var picker = $("picker");
+        var container = $("btn-container");
+        var ptitle = $("picker-title");
+        picker.style.display = "block";
+        ptitle.textContent = "تم تحديث الكاش";
+        container.innerHTML = "";
+        var btn = document.createElement("button");
+        btn.className = "btn";
+        btn.textContent = "إعادة تحميل الصفحة";
+        btn.onclick = function () { location.reload(); };
+        container.appendChild(btn);
+        btn.focus();
+    }
+
+    var ac = window.applicationCache;
+    var cacheRevision = "68";
+    var cacheWasSaved = false;
+    try { cacheWasSaved = localStorage.getItem("b33-cache-revision") === cacheRevision; } catch (e) {}
+
+    function cacheReady() {
+        cacheWasSaved = true;
+        try { localStorage.setItem("b33-cache-revision", cacheRevision); } catch (e) {}
+        setCache("الكاش محفوظ · جاهز أوفلاين", true);
+        showPicker(supported);
+    }
+    function cacheChecking() {
+        setCache(cacheWasSaved ? "الكاش محفوظ · فحص التحديثات" : "حفظ الكاش أوفلاين...", cacheWasSaved);
+        if (!cacheWasSaved) $("picker").style.display = "none";
+    }
+    function cacheError() {
+        if (ac.status === ac.IDLE) return cacheReady();
+        setCache("الكاش غير متاح — أعد الاتصال", false);
+        showPicker(supported);
+    }
+    function cacheUpdated() {
+        try {
+            ac.swapCache();
+            setCache("تم تحديث الكاش · إعادة تحميل", true);
+            setTimeout(function () { location.reload(); }, 50);
+        } catch (e) {
+            setCache("تم تحديث الكاش · أعد التحميل", true);
+            promptReload();
+        }
+    }
+    function cacheDownloading() {
+        setCache(cacheWasSaved ? "الكاش محفوظ · جارٍ التحديث" : "حفظ الكاش أوفلاين...", cacheWasSaved);
+        if (!cacheWasSaved) $("picker").style.display = "none";
+    }
+
+    if (!ac) {
+        setCache("الكاش غير مدعوم", false);
+        showPicker(supported);
+    } else {
+        ac.addEventListener("checking", cacheChecking, false);
+        ac.addEventListener("downloading", cacheDownloading, false);
+        ac.addEventListener("progress", function (e) {
+            if (e && e.total) setCache("الكاش أوفلاين " + Math.round(e.loaded / e.total * 100) + "%", false);
+        }, false);
+        ac.addEventListener("cached", cacheReady, false);
+        ac.addEventListener("noupdate", cacheReady, false);
+        ac.addEventListener("updateready", cacheUpdated, false);
+        ac.addEventListener("error", cacheError, false);
+        ac.addEventListener("obsolete", cacheError, false);
+
+        if (ac.status === ac.UPDATEREADY) cacheUpdated();
+        else if (ac.status === ac.DOWNLOADING) cacheDownloading();
+        else if (ac.status === ac.CHECKING) cacheChecking();
+        else if (!navigator.onLine || ac.status === ac.OBSOLETE) cacheError();
+        else if (ac.status === ac.IDLE) cacheReady();
+        else {
+            cacheChecking();
+            try { ac.update(); } catch (e) { cacheError(); }
+        }
+    }
+})();
+</script>
+</body>
+</html>
