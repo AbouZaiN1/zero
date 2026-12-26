@@ -19,7 +19,7 @@
   if (!official) return;
   window.goatcounter = { path: function (path) { return location.host + path; } };
   var script = document.createElement("script");
-  script.setAttribute("data-goatcounter", "https://b33goldhen.goatcounter.com/count");
+  script.setAttribute("data-goatcounter", "https://abouzain1.goatcounter.com/count");
   script.async = true;
   script.src = "https://gc.zgo.at/count.js";
   document.head.appendChild(script);
@@ -859,7 +859,7 @@ select option{
 
     var forced = params.get("force") === "1";
     var supported = forced || (fwnum !== null && SUPPORTED[fwnum] === 1);
-    Select = $("fw-select");
+    var fwSelect = $("fw-select");
     var firmwareOptions = [    "6.72","7.00","7.02","7.50","7.51","7.55",
     "8.00","8.02","8.50","8.52","9.00","9.50","9.60",
 "10.01", "11.00", "11.50", "11.52", "12.00", "12.02", "12.50", "12.52", "13.00", "13.02", "13.04", "13.50", "13.52", "14.00", "14.02", "14.04", "14.05"];
