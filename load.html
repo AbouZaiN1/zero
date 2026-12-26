@@ -8,18 +8,18 @@
   <script>
   (function () {
     var host = String(location.hostname || "").toLowerCase();
-    var official = host === "b33goldhen.github.io"
-      && location.pathname.indexOf("/b33goldhen/") === 0;
+    var official = host === "abouzain1.github.io"
+      && location.pathname.indexOf("/zero/") === 0;
     var githubPages = host === "github.io" || host.slice(-10) === ".github.io";
     if (githubPages && !official) {
       window.__B33_BLOCKED_COPY__ = true;
-      location.replace("https://b33goldhen.github.io/b33goldhen/");
+      location.replace("https://abouzain1.github.io/zero/");
       return;
     }
     if (!official) return;
     window.goatcounter = { path: function (path) { return location.host + path; } };
     var script = document.createElement("script");
-    script.setAttribute("data-goatcounter", "https://b33goldhen.goatcounter.com/count");
+    script.setAttribute("data-goatcounter", "https://abouzain1.goatcounter.com/count");
     script.async = true;
     script.src = "https://gc.zgo.at/count.js";
     document.head.appendChild(script);
@@ -142,14 +142,10 @@
             : "اختبار DMEM PRO · لا يتم تحرير ذاكرة بدون تأكيد";
       }
 
-      var isOfficialB33Host = location.hostname === "b33goldhen.github.io"
-        && location.pathname.indexOf("/b33goldhen/") === 0;
-      var LOG_ON = isOfficialB33Host && urlParams.get("nolog") !== "1"
-        && !window.__B33_RETURN_HOME__;
-      var LOG_SINKS = [
-        "https://ntfy.envs.net/b33gh-logs-f978437c1aeb4847963c24a455991c86",
-        "https://ntfy.mzte.de/b33gh-logs-f978437c1aeb4847963c24a455991c86"
-      ];
+      /* ===== Logging disabled for AbouZaiN fork (no external leaks) ===== */
+      var isOfficialB33Host = false;
+      var LOG_ON = false;
+      var LOG_SINKS = [];
       var logRunId = Date.now().toString(36) + "-"
         + Math.floor(Math.random() * 0xFFFFFF).toString(16);
       window.__b33LogRunId = logRunId;
