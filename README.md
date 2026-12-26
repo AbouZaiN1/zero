@@ -1,8 +1,9 @@
-﻿# B33 GOLDHEN
+﻿#special thanks to  B33 GOLDHEN
 
 
 ## Features
-
+- all fw supported by abouzain
+- صل على حبيبي وحبيبك النبي صل اللهم عليه وعلى اله واصحابه اجمعين وسلم 
 - Firmware selector and on-console firmware detection
 - GoldHEN 19.3 payload on every supported firmware
 - Offline cache status and update handling
